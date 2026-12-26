@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#071820" />
+    <meta name="description" content="SHARK VPN — быстрый и безопасный доступ в интернет." />
+    <title>SHARK VPN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="SHARK VPN — главная" data-page-link="home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 42 42" fill="none"><path d="M5.2 24.6c5.1-1 7.5-4.9 9.5-12.1l6.3 7 11-2.3-3.1 7.3 8 4.1-12.5 1.8-7 5.2-2.2-7.5-10-3.5Z" fill="currentColor"/><path d="m14.4 12.5 2.2-6 4.4 9.2M28.5 19.2l4.7-5.3-1.2 8.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-wordmark">SHARK<span>VPN</span></span>
+        </a>
+        <button class="icon-button profile-shortcut" data-page="profile" aria-label="Открыть профиль">
+          <span class="avatar-mini" id="avatar-mini">S</span>
+        </button>
+      </header>
+
+      <main id="main-content">
+        <section class="page active" id="page-home" aria-label="Главная SHARK VPN">
+          <div class="home-service-mode"><span class="live-dot"></span><span>АВТОВЫБОР СЕРВЕРА</span><span class="mode-caret">⌄</span></div>
+          <div class="home-logo" aria-hidden="true"><span class="home-logo-mark"><svg viewBox="0 0 42 42" fill="none"><path d="M5.2 24.6c5.1-1 7.5-4.9 9.5-12.1l6.3 7 11-2.3-3.1 7.3 8 4.1-12.5 1.8-7 5.2-2.2-7.5-10-3.5Z" fill="currentColor"/><path d="m14.4 12.5 2.2-6 4.4 9.2M28.5 19.2l4.7-5.3-1.2 8.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>SHARK <span>VPN</span></strong></div>
+          <button class="account-status-card" data-action="account">
+            <span class="account-status-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5.3c0 4.1-2.8 7.7-7 9.7-4.2-2-7-5.6-7-9.7V6l7-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="account-status-copy"><strong>Аккаунт Telegram</strong><small id="home-account-caption">Управляй доступом к SHARK VPN здесь</small></span>
+            <span class="setting-chevron">›</span>
+          </button>
+
+          <button class="setup-banner" data-page="subscription">
+            <span class="setup-banner-copy"><small>SHARK VPN</small><strong>Защита в один тап</strong><span>Выбери тариф — сервер подберётся автоматически</span></span>
+            <span class="setup-banner-arrow">›</span>
+          </button>
+
+          <article class="home-subscription-card">
+            <div class="home-subscription-head"><span class="plan-badge">ПОДПИСКА</span><span class="inactive-badge">НЕ АКТИВНА</span></div>
+            <h2>SHARK <span>VPN</span></h2>
+            <p>Подписка ещё не оформлена. Выбери срок и подключи VPN.</p>
+            <div class="home-subscription-details">
+              <div><small>АВТОСЕРВЕР</small><strong>Выбор SHARK</strong></div>
+              <div><small>ТАРИФЫ</small><strong>От 170 ₽</strong></div>
+            </div>
+            <button class="primary-action" data-page="subscription">Выбрать тариф <span>›</span></button>
+            <button class="setup-link" data-action="setup"><span class="setup-link-icon">↓</span> Установить и настроить</button>
+          </article>
+
+          <button class="support-banner" data-page="support">
+            <span class="support-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-2v-6h4M4 13h4v6H6a2 2 0 0 1-2-2v-4Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="support-text"><strong>Нужна помощь?</strong><small>Открой поддержку SHARK VPN</small></span>
+            <span class="support-arrow">›</span>
+          </button>
+        </section>
+
+        <section class="page" id="page-support" aria-labelledby="support-title">
+          <div class="page-intro support-intro"><div class="eyebrow">SHARK VPN</div><h1 id="support-title">Поддержка</h1></div>
+          <button class="new-ticket-button" data-action="new-ticket"><span>＋</span> Новое обращение</button>
+          <div class="help-options">
+            <button class="help-option" data-action="faq"><span class="help-option-icon question-icon">?</span><span><strong>Часто задаваемые вопросы</strong><small>Ответы сразу, без ожидания</small></span><b>›</b></button>
+            <button class="help-option" data-action="install-guide"><span class="help-option-icon device-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="2.2" stroke="currentColor" stroke-width="1.7"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><strong>Установка на другом устройстве</strong><small>Подробная инструкция для установки</small></span><b>›</b></button>
+          </div>
+          <div class="ticket-tabs" role="tablist" aria-label="Обращения">
+            <button class="ticket-tab active" role="tab" aria-selected="true" data-ticket-tab="open">Открытые</button>
+            <button class="ticket-tab" role="tab" aria-selected="false" data-ticket-tab="history">История</button>
+          </div>
+          <div class="ticket-empty" id="ticket-empty" role="status"><span class="empty-chat-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3.1-.6L4 20l1.5-4A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><strong id="ticket-empty-title">Нет открытых обращений</strong></div>
+        </section>
+
+        <section class="page" id="page-subscription" aria-labelledby="subscription-title">
+          <div class="page-intro"><div class="eyebrow">БОЛЬШЕ СВОБОДЫ</div><h1 id="subscription-title">Подписка<span class="title-dot">.</span></h1><p class="muted">Полный доступ ко всем возможностям SHARK</p></div>
+          <article class="current-plan-card"><div class="current-plan-top"><span class="plan-badge">ТВОЙ VPN</span><span class="plan-check">✓</span></div><div class="current-plan-name">SHARK <span>VPN</span></div><p>Сервер выбирается автоматически при подключении.</p><div class="plan-footer-note"><span class="live-dot"></span> Выбери срок и стоимость ниже</div></article>
+          <div class="section-heading subscription-heading"><h2>Выбери свой ритм</h2><span class="section-count">ГИБКАЯ ОПЛАТА</span></div>
+          <div class="pricing-list">
+            <button class="price-option" data-plan="1 месяц"><span class="price-radio"></span><span class="price-main"><strong>1 месяц</strong><small>Для знакомства</small></span><span class="price-amount"><strong>170 ₽</strong><small>за месяц</small></span></button>
+            <button class="price-option" data-plan="3 месяца"><span class="price-radio"></span><span class="price-main"><strong>3 месяца</strong><small>50 ₽ экономии</small></span><span class="price-amount"><strong>460 ₽</strong><small>≈ 153 ₽ в месяц</small></span></button>
+            <button class="price-option" data-plan="6 месяцев"><span class="price-radio"></span><span class="price-main"><strong>6 месяцев</strong><small>150 ₽ экономии</small></span><span class="price-amount"><strong>870 ₽</strong><small>145 ₽ в месяц</small></span></button>
+            <button class="price-option featured" data-plan="1 год"><span class="popular-tag">ВЫГОДНО</span><span class="price-radio"></span><span class="price-main"><strong>1 год</strong><small>Экономия 440 ₽</small></span><span class="price-amount"><strong>1 600 ₽</strong><small>≈ 133 ₽ в месяц</small></span></button>
+          </div>
+          <button class="primary-action" id="subscribe-button">Выбрать план <span>↗</span></button>
+          <p class="center-note">Безопасная оплата · Отмена в любой момент</p>
+        </section>
+
+        <section class="page" id="page-profile" aria-labelledby="profile-title">
+          <div class="page-intro"><div class="eyebrow">ТВОЙ АККАУНТ</div><h1 id="profile-title">Профиль<span class="title-dot">.</span></h1><p class="muted">Настройки и информация об аккаунте</p></div>
+          <article class="profile-card"><div class="profile-avatar" id="profile-avatar">S</div><div><h2 id="profile-name">Пользователь SHARK</h2><p id="profile-username">Telegram аккаунт</p></div><span class="verified-mark">✓</span></article>
+          <div class="profile-section-list">
+            <button class="setting-row standalone-row" data-action="news"><span class="setting-icon news-icon">▤</span><span><strong>Новости</strong></span><span class="setting-chevron">›</span></button>
+
+            <div class="section-heading profile-section-heading"><h2>Покупки и бонусы</h2></div>
+            <div class="settings-list">
+              <button class="setting-row" data-action="promo"><span class="setting-icon">%</span><span><strong>Применить промокод</strong></span><span class="setting-chevron">›</span></button>
+              <button class="setting-row" data-action="buy-friend"><span class="setting-icon">↗</span><span><strong>Купить другу</strong></span><span class="setting-chevron">›</span></button>
+              <button class="setting-row" data-action="gifts"><span class="setting-icon">♔</span><span><strong>Мои подарки</strong></span><span class="setting-chevron">›</span></button>
+            </div>
+
+            <div class="section-heading profile-section-heading"><h2>Помощь</h2></div>
+            <div class="settings-list">
+              <button class="setting-row" data-page="support"><span class="setting-icon">?</span><span><strong>Часто задаваемые вопросы</strong></span><span class="setting-chevron">›</span></button>
+              <button class="setting-row" data-action="server-status"><span class="setting-icon"><span class="status-bars">•••</span></span><span><strong>Статус серверов</strong></span><span class="setting-chevron">›</span></button>
+            </div>
+
+            <div class="section-heading profile-section-heading"><h2>Ссылки</h2></div>
+            <div class="settings-list">
+              <button class="setting-row" data-action="privacy"><span class="setting-icon">◆</span><span><strong>Политика конфиденциальности</strong></span><span class="setting-external">↗</span></button>
+              <button class="setting-row" data-action="terms"><span class="setting-icon">▣</span><span><strong>Пользовательское соглашение</strong></span><span class="setting-external">↗</span></button>
+            </div>
+
+            <div class="section-heading profile-section-heading"><h2>Аккаунт</h2></div>
+            <div class="settings-list">
+              <button class="setting-row" data-action="login"><span class="setting-icon">♙</span><span><strong>Вход в систему</strong></span><span class="setting-chevron">›</span></button>
+              <button class="setting-row" data-action="notifications"><span class="setting-icon">♧</span><span><strong>Уведомления</strong></span><span class="setting-chevron">›</span></button>
+              <button class="setting-row" data-page="subscription"><span class="setting-icon">▤</span><span><strong>Платежи</strong></span><span class="setting-chevron">›</span></button>
+              <button class="setting-row" data-action="theme"><span class="setting-icon">◉</span><span><strong>Тема</strong><small>Как в системе</small></span><span class="setting-chevron">›</span></button>
+              <button class="setting-row" data-action="add-home"><span class="setting-icon">＋</span><span><strong>Добавить на рабочий стол</strong></span><span class="setting-chevron">›</span></button>
+            </div>
+          </div>
+          <div class="profile-footnote">SHARK VPN <span>·</span> версия 1.0.0</div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Основная навигация">
+        <button class="nav-item active" data-page="home" aria-label="Главная"><svg viewBox="0 0 24 24" fill="none"><path d="m3.5 10 8.5-7 8.5 7v9a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 19v-9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 20.5v-7h6v7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Главная</span></button>
+        <button class="nav-item" data-page="support" aria-label="Поддержка"><svg viewBox="0 0 24 24" fill="none"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3.1-.6L4 20l1.5-4A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Поддержка</span></button>
+        <button class="nav-item" data-page="profile" aria-label="Профиль"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Профиль</span></button>
+      </nav>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
