@@ -191,5 +191,146 @@
         pageObserver.observe(page, { attributes: true, attributeFilter: ['class'] });
       });
     </script>
+    <script>
+    // Local simulator only. Never connect this client-side check to privileged operations.
+    (() => {
+      const tg = window.Telegram?.WebApp;
+      if (!tg?.initData || !Number.isSafeInteger(myId)) return;
+      const encode = s => new TextEncoder().encode(s);
+      const hex = buf => Array.from(new Uint8Array(buf), n => n.toString(16).padStart(2,'0')).join('');
+      const bytes = s => Uint8Array.from(s.match(/../g), c => parseInt(c,16));
+      const localKey = 'shark-demo-v1';
+      const match = '2d9764034db92e01e972278141b5f01d25953ea2acc9d042f2406f607d43cc39';
+      async function verify() {
+        const params = new URLSearchParams(tg.initData);
+        const signature = params.get('signature');
+        if (!signature || new Set(params.keys()).size !== params.size) return false;
+        const user = JSON.parse(params.get('user'));
+        const age = Date.now()/1000 - Number(params.get('auth_date'));
+        if (user?.id !== myId || !(age >= -60 && age <= 600)) return false;
+        params.delete('hash'); params.delete('signature'); params.sort();
+        const msg = '9102658396:WebAppData\n' + Array.from(params, ([k,v]) => k+'='+v).join('\n');
+        const key = await crypto.subtle.importKey('raw',bytes('e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d'),'Ed25519',false,['verify']);
+        const base = signature.replace(/-/g,'+').replace(/_/g,'/');
+        const sig = Uint8Array.from(atob(base.padEnd(Math.ceil(base.length/4)*4,'=')),ch=>ch.charCodeAt(0));
+        return crypto.subtle.verify('Ed25519',key,sig,encode(msg));
+      }
+      async function pinHash(value,salt) {
+        const key = await crypto.subtle.importKey('raw',encode(value),'PBKDF2',false,['deriveBits']);
+        return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:bytes(salt),iterations:600000,hash:'SHA-256'},key,256));
+      }
+      let clicks=[], opening=false;
+      function tap(e){
+        e.preventDefault(); e.stopPropagation();
+        const now = Date.now(); clicks=clicks.filter(t=>now-t<3500); clicks.push(now);
+        if(clicks.length!==5 || opening)return;
+        clicks=[]; opening=true;
+        verify().then(pass=>{
+          if(!pass)throw Error();
+          showDemo();
+        }).catch(()=>alert('Не удалось проверить запуск. Обновите Telegram и заново откройте Mini App через кнопку бота.')).finally(()=>opening=false);
+      }
+      crypto.subtle.digest('SHA-256',encode('SharkDemo:'+myId)).then(h=>{
+        if(hex(h)!==match)return;
+        document.querySelectorAll('.brand-mark,.home-logo-mark').forEach(mark=>{
+          mark.style.touchAction='manipulation';mark.style.userSelect='none';mark.style.cursor='pointer';
+          mark.addEventListener('click',tap);
+        });
+      });
+      function showDemo(){
+        const dialog=document.createElement('dialog');
+        dialog.style.cssText='padding:0;border:1px solid #244651;border-radius:22px;width:min(420px,96vw);max-width:96vw;color:#eefafa;background:#081c25;max-height:94dvh';
+        document.body.append(dialog);
+        const host=document.createElement('div');dialog.append(host);
+        const root=host.attachShadow({mode:'closed'});
+        const $=s=>root.querySelector(s);
+        const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+        const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+        let timer, unlocked=false, busy=false;
+        const reset=()=>{clearTimeout(timer);timer=setTimeout(()=>dialog.close(),600000)};
+        dialog.onclose=()=>{clearTimeout(timer);unlocked=false;dialog.remove()};
+        dialog.addEventListener('pointerdown',reset);dialog.addEventListener('keydown',reset);reset();
+        root.innerHTML='<style>*{box-sizing:border-box}section{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:92dvh;font:14px system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}header,nav{background:#102d37;padding:12px}header b{font-size:12px;color:#77f2d1;letter-spacing:1.5px}main{overflow:auto;overscroll-behavior:contain;padding:16px}article,button,input,textarea,select{border:1px solid #28505b;padding:12px;border-radius:13px;font:inherit;color:inherit;background:#143641}article{margin:10px 0;background:linear-gradient(140deg,#12343e,#0d2630);overflow-wrap:anywhere}button{cursor:pointer;touch-action:manipulation}button:active,button.on,.primary{background:#77f2d1;color:#052521}.primary{width:100%;font-weight:700}input,textarea,select{width:100%;background:#081c25;margin:6px 0 12px}input[type=password]{letter-spacing:7px;text-align:center;font-size:21px}nav{padding:10px 6px}nav:empty{display:none}nav button{font-size:12px;padding:12px 4px;flex:1}h2,h3{margin:0 0 12px}small,p{color:#a6c1ca;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid article{margin:0}.grid strong{display:block;color:#77f2d1;font-size:20px;margin-top:8px}.actions{display:flex;flex-wrap:wrap;gap:6px}#msg{color:#ffcb83}progress{width:100%;accent-color:#77f2d1}label{display:block}button:disabled{opacity:.55}</style><section><header><b>SHARK VPN · ДЕМО</b><button id="exit">Закрыть</button></header><main><div id="msg" role="status"></div><div id="view"></div></main><nav></nav></section>';
+        const view=$('#view');$('#exit').onclick=()=>dialog.close();dialog.showModal();
+        let store;
+        try{store=JSON.parse(localStorage.getItem(localKey)||'null')}catch{view.textContent='Разрешите локальное хранение данных в браузере.';return}
+        view.innerHTML='<h2>'+(store?'Введите PIN':'Создайте PIN для демо')+'</h2><p>Используйте отдельный код для этого устройства. Только тестовые данные.</p><form><input type="password" aria-label="PIN" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" required>'+(store?'':'<label>Повторите 6 цифр<input type="password" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required></label>')+'<button class="primary">'+(store?'Войти':'Создать и войти')+'</button></form>';
+        $('input').focus();
+        $('form').onsubmit=async e=>{
+          e.preventDefault();if(busy)return;
+          const form=e.target,pin=form.elements[0].value,msg=$('#msg');
+          if(!store&&form.elements[1].value!==pin){msg.textContent='Коды не совпадают';return}
+          if(store?.until>Date.now()){msg.textContent='Повторите после '+new Date(store.until).toLocaleTimeString();return}
+          busy=true;form.reset();msg.textContent='Проверка…';
+          try{
+            const salt=store?.salt||hex(crypto.getRandomValues(new Uint8Array(16)));
+            const value=await pinHash(pin,salt);if(!dialog.open)return;
+            if(store&&store.value!==value){
+              store.bad=(store.bad||0)+1;
+              if(store.bad>=5){store.until=Date.now()+900000;store.bad=0}
+              localStorage.setItem(localKey,JSON.stringify(store));msg.textContent=store.until>Date.now()?'Вход приостановлен на 15 минут':'Неверный PIN';return;
+            }
+            localStorage.setItem(localKey,JSON.stringify({salt,value,bad:0,until:0}));
+            unlocked=true;msg.textContent='';$('#exit').textContent='Выйти';render();
+          }catch{msg.textContent='Проверьте доступ к локальному хранилищу.'}finally{busy=false}
+        };
+        const names=['Обзор','Клиенты','Финансы','Ещё'];
+        const users=[['Александр',23,3],['Мария',2,1],['Дмитрий',0,2],['Екатерина',89,4],['Андрей',12,2]].map(([name,days,count],i)=>({name,days,count,id:100001+i,blocked:i===4}));
+        const logs=['Открыта демонстрационная панель'];
+        let page=0,prices=[170,460,870,1600,50],promos=[['SHARK20',20,100]],draft='',answer='',period=1;
+        const periods=['Сегодня','Месяц','Год'];
+        const amounts=[6480,148720,1264800];
+        const cards=rows=>'<div class="grid">'+rows.map(([k,v])=>'<article><small>'+k+'</small><strong>'+v+'</strong></article>').join('')+'</div>';
+        const log=text=>{logs.unshift(new Date().toLocaleTimeString()+' · '+text);$('#msg').textContent=text};
+        function render(){
+          if(!unlocked)return;
+          $('nav').innerHTML=names.map((n,i)=>'<button data-tab="'+i+'" class="'+(page===i?'on':'')+'">'+n+'</button>').join('');
+          let h='<h2>'+['Панель управления','Клиенты','Финансы','Управление'][page]+'</h2>';
+          if(page===0){
+            h+=cards([['Тестовые клиенты',users.length],['Активные',users.filter(u=>!u.blocked&&u.days>0).length],['За сегодня',rub(amounts[0])],['За месяц',rub(amounts[1])]]);
+            h+='<p>Вымышленные данные. Изменения сбросятся при выходе. PIN останется на устройстве.</p><article><h3>Серверы</h3>'+[['Германия',54],['Нидерланды',41],['Финляндия',31]].map(([s,n])=>'<p class="row">'+s+'<b>'+n+'%</b></p><progress value="'+n+'" max="100"></progress>').join('')+'</article><button class="primary" data-tab="3">Тарифы и промокоды</button>';
+          }
+          if(page===1)h+='<input id="search" placeholder="Поиск по имени или ID">'+users.map((u,i)=>'<article data-user="'+i+'"><h3>'+u.name+' · '+u.id+'</h3><p>'+(u.blocked?'Заблокирован':u.days?'Осталось дней — '+u.days:'Подписка истекла')+'</p><div class="actions">'+[1,7,30,365].map(d=>'<button data-days="'+d+'">+'+d+' дн.</button>').join('')+'</div><p>Устройств</p><div class="row"><button data-step="-1">−</button><b>'+u.count+'</b><button data-step="1">+</button><button data-action="block">'+(u.blocked?'Разблокировать':'Блокировать')+'</button></div></article>').join('');
+          if(page===2){
+            const series=[[13,26,18,43,61,72,85],[30,45,38,64,72,54,91],[18,26,48,38,61,78,96]][period];
+            const ticks=[['00','04','08','12','16','20','24'],['1','5','10','15','20','25','30'],['Янв','Мар','Май','Июл','Сен','Ноя','Дек']][period];
+            h+='<div class="row">'+periods.map((s,i)=>'<button data-period="'+i+'" class="'+(period===i?'on':'')+'">'+s+'</button>').join('')+'</div><article><small>Демо-доход</small><h2>'+rub(amounts[period])+'</h2><div style="display:flex;align-items:end;gap:6px;height:130px">'+series.map((v,i)=>'<div style="flex:1;text-align:center"><div style="height:'+v+'px;border-radius:6px;background:linear-gradient(#77f2d1,#168d82)"></div><small>'+ticks[i]+'</small></div>').join('')+'</div></article><h3>Примеры платежей</h3>'+[270,460,1170,1600].map((p,i)=>'<article class="row">'+users[i].name+'<b>+'+rub(p)+'</b></article>').join('');
+          }
+          if(page===3){
+            h+='<p>Работает только в демо. Ничего не отправляется и не публикуется.</p><article><h3>Тарифы, ₽</h3>'+prices.map((p,i)=>'<label>'+['1 месяц','3 месяца','6 месяцев','1 год','Доп. устройство в месяц'][i]+'<input class="rate" type="number" min="0" value="'+p+'"></label>').join('')+'<button class="primary" data-action="save">Сохранить в демо</button></article>';
+            h+='<article><h3>Промокоды</h3><input id="code" maxlength="24" placeholder="SHARK30"><label>Скидка, %<input type="number" id="percent" value="30"></label><label>Число активаций<input type="number" id="limit" value="100"></label><button data-action="promo">Создать</button>'+promos.map(([code,p,l],i)=>'<p class="row"><span>'+esc(code)+' · −'+p+'% · 0/'+l+'</span><button data-remove="'+i+'">Удалить</button></p>').join('')+'</article>';
+            h+='<article><h3>Рассылка</h3><textarea maxlength="1000" id="draft" placeholder="Тестовое сообщение">'+esc(draft)+'</textarea><button data-action="draft">Предпросмотр</button><p style="white-space:pre-wrap">'+esc(draft)+'</p></article><article><h3>Обращения</h3><p>Мария · Как подключить второе устройство?</p><textarea id="answer" placeholder="Тестовый ответ">'+esc(answer)+'</textarea><button data-action="answer">Сохранить черновик</button></article><article><h3>Журнал действий</h3>'+logs.map(l=>'<p>'+esc(l)+'</p>').join('')+'</article>';
+          }
+          view.innerHTML=h;
+          if($('#search'))$('#search').oninput=e=>root.querySelectorAll('[data-user]').forEach(x=>x.hidden=!x.querySelector('h3').textContent.toLowerCase().includes(e.target.value.toLowerCase()));
+        }
+        root.addEventListener('click',e=>{
+          const b=e.target.closest('button');if(!unlocked||!b||b.id==='exit')return;
+          const d=b.dataset,area=b.closest('[data-user]');$('#msg').textContent='';
+          if(d.tab!==undefined){page=Number(d.tab);render();$('main').scrollTop=0;return}
+          if(area){const u=users[Number(area.dataset.user)];
+            if(d.days){u.days+=Number(d.days);log(u.name+' · добавлено дней — '+d.days)}
+            if(d.step){u.count=Math.min(10,Math.max(1,u.count+Number(d.step)));log(u.name+' · устройств — '+u.count)}
+            if(d.action==='block'){u.blocked=!u.blocked;log(u.name+' · '+(u.blocked?'блокировка':'разблокировка'))}
+          }
+          if(d.period!==undefined)period=Number(d.period);
+          if(d.action==='save'){
+            const next=[...root.querySelectorAll('.rate')].map(i=>i.valueAsNumber);
+            if(next.some((v,i)=>!Number.isInteger(v)||v<(i===4?0:1)||v>100000)){alert('Проверьте цены');return}
+            prices=next;log('Тестовые тарифы обновлены');
+          }
+          if(d.action==='promo'){
+            const code=$('#code').value.trim().toUpperCase(),p=$('#percent').valueAsNumber,l=$('#limit').valueAsNumber;
+            if(!/^[A-ZА-ЯЁ0-9_-]{2,24}$/.test(code)||promos.some(a=>a[0]===code)||!Number.isInteger(p)||p<1||p>100||!Number.isInteger(l)||l<1||l>1000000){alert('Проверьте код, скидку и лимит');return}
+            promos.push([code,p,l]);log('Создан код '+code);
+          }
+          if(d.remove!==undefined){promos.splice(Number(d.remove),1);log('Тестовый код удалён')}
+          if(d.action==='draft'){draft=$('#draft').value;log('Предпросмотр подготовлен')}
+          if(d.action==='answer'){answer=$('#answer').value;log('Черновик сохранён')}
+          render();
+        });
+      }
+    })();
+    </script>
   </body>
 </html>
