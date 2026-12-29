@@ -42,9 +42,9 @@
           </button>
 
           <article class="home-subscription-card">
-            <div class="home-subscription-head"><span class="plan-badge">ПОДПИСКА</span><span class="inactive-badge">НЕ АКТИВНА</span></div>
+            <div class="home-subscription-head"><span class="plan-badge">ПОДПИСКА</span><span class="inactive-badge">ТАРИФЫ</span></div>
             <h2>SHARK <span>VPN</span></h2>
-            <p>Подписка ещё не оформлена. Выбери срок и подключи VPN.</p>
+            <p>Выбери срок подписки и количество устройств.</p>
             <div class="home-subscription-details">
               <div><small>АВТОСЕРВЕР</small><strong>Выбор SHARK</strong></div>
               <div><small>ТАРИФЫ</small><strong>От 170 ₽</strong></div>
@@ -75,18 +75,25 @@
         </section>
 
         <section class="page" id="page-subscription" aria-labelledby="subscription-title">
-          <div class="page-intro"><div class="eyebrow">БОЛЬШЕ СВОБОДЫ</div><h1 id="subscription-title">Подписка<span class="title-dot">.</span></h1><p class="muted">Полный доступ ко всем возможностям SHARK</p></div>
-          <article class="current-plan-card"><div class="current-plan-top"><span class="plan-badge">ТВОЙ VPN</span><span class="plan-check">✓</span></div><div class="current-plan-name">SHARK <span>VPN</span></div><p>Сервер выбирается автоматически при подключении.</p><div class="plan-footer-note"><span class="live-dot"></span> Выбери срок и стоимость ниже</div></article>
-          <div class="section-heading subscription-heading"><h2>Выбери свой ритм</h2><span class="section-count">ГИБКАЯ ОПЛАТА</span></div>
-          <div class="pricing-list">
-            <button class="price-option" data-plan="1 месяц"><span class="price-radio"></span><span class="price-main"><strong>1 месяц</strong><small>Для знакомства</small></span><span class="price-amount"><strong>170 ₽</strong><small>за месяц</small></span></button>
-            <button class="price-option" data-plan="3 месяца"><span class="price-radio"></span><span class="price-main"><strong>3 месяца</strong><small>50 ₽ экономии</small></span><span class="price-amount"><strong>460 ₽</strong><small>≈ 153 ₽ в месяц</small></span></button>
-            <button class="price-option" data-plan="6 месяцев"><span class="price-radio"></span><span class="price-main"><strong>6 месяцев</strong><small>150 ₽ экономии</small></span><span class="price-amount"><strong>870 ₽</strong><small>145 ₽ в месяц</small></span></button>
-            <button class="price-option featured" data-plan="1 год"><span class="popular-tag">ВЫГОДНО</span><span class="price-radio"></span><span class="price-main"><strong>1 год</strong><small>Экономия 440 ₽</small></span><span class="price-amount"><strong>1 600 ₽</strong><small>≈ 133 ₽ в месяц</small></span></button>
+          <div class="page-intro"><h1 id="subscription-title">Выберите тариф</h1><p class="muted" id="renew-note">Чем дольше подписка, тем выгоднее</p></div>
+          <div id="offers"></div>
+          <div class="controls">
+            <label for="devices" class="line">Количество устройств <output id="quantity" for="devices"></output></label>
+            <input id="devices" type="range" min="1" max="10" step="1" value="1">
+            <div id="ticks"></div>
+            <small>Первое устройство входит в тариф.<br>Каждое дополнительное — 50 ₽ в месяц.</small>
           </div>
-          <button class="primary-action" id="subscribe-button">Выбрать план <span>↗</span></button>
-          <p class="center-note">Безопасная оплата · Отмена в любой момент</p>
-        </section>
+          <div id="summary" aria-live="polite"></div>
+          <button class="primary-action" id="checkout"></button>
+          <dialog id="order" aria-labelledby="order-title">
+            <h2 id="order-title">Ваш заказ</h2>
+            <div id="receipt"></div>
+            <p id="unavailable" role="status" hidden>Оплата пока не подключена. Деньги не списаны.</p>
+            <button class="primary-action" id="pay">Оплатить</button>
+            <button id="return">Назад</button>
+          </dialog>
+
+</section>
 
         <section class="page" id="page-profile" aria-labelledby="profile-title">
           <div class="page-intro"><div class="eyebrow">ТВОЙ АККАУНТ</div><h1 id="profile-title">Профиль<span class="title-dot">.</span></h1><p class="muted">Настройки и информация об аккаунте</p></div>
@@ -133,6 +140,6 @@
       </nav>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
-    <script src="./app.js"></script>
+    <script src="./pricing.js"></script><script src="./app.js"></script>
   </body>
 </html>

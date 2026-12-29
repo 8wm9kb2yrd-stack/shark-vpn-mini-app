@@ -1,7 +1,7 @@
 (() => {
   const tg = window.Telegram?.WebApp;
   const pages = ["home", "subscription", "support", "profile"];
-  const state = { page: "home", selectedPlan: "1 месяц", toastTimer: null };
+  const state = { page: "home", selectedPlan: "month", toastTimer: null };
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -59,7 +59,7 @@
       tg.setHeaderColor?.("#071820");
       tg.setBackgroundColor?.("#071820");
     } catch { /* Older Telegram WebApp versions may not support these methods. */ }
-    tg.BackButton?.onClick(() => setPage("home"));
+    tg.BackButton?.onClick(() => order.open ? order.close() : setPage("home"));
     setUser();
   }
 
@@ -109,16 +109,55 @@
     haptic("selection");
   }));
 
-  $$(".price-option").forEach((option) => option.addEventListener("click", () => {
-    state.selectedPlan = option.dataset.plan;
-    $$(".price-option").forEach((item) => item.classList.toggle("selected", item === option));
-    haptic("selection");
-  }));
-  $(`.price-option[data-plan="${state.selectedPlan}"]`)?.classList.add("selected");
-  $("#subscribe-button").addEventListener("click", () => showToast(`План «${state.selectedPlan}» скоро можно будет подключить`));
-
-  const initialPage = location.hash.slice(1);
-  if (pages.includes(initialPage)) setPage(initialPage, false);
+  const params = new URLSearchParams(location.search);
+  const renew = params.get("page") === "renew";
+  const range = $("#devices"), order = $("#order");
+  const money = n => new Intl.NumberFormat("ru-RU").format(n)+" ₽";
+  const line = (k,v) => '<div class="line"><span>'+k+'</span><b>'+v+'</b></div>';
+  let months = tariffs.plans.find(p=>p.months===Number(params.get("months")))?.months || 1;
+  range.value = Number(params.get("devices")) || 1;
+  if (renew) {
+    $("#subscription-title").textContent="Продлить подписку";
+    $("#renew-note").textContent="Выберите срок и количество устройств";
+  }
+  const cards = tariffs.plans.map(p=>{
+    const button=document.createElement("button");
+    button.onclick=()=>{ months=p.months; haptic(); render(); };
+    $("#offers").append(button);
+    return button;
+  });
+  for (let i=1;i<=10;i++) {
+    const tick=document.createElement("button");
+    tick.textContent=i;
+    tick.onclick=()=>{range.value=i; render()};
+    $("#ticks").append(tick);
+  }
+  function render(){
+    const n=Number(range.value);
+    $("#quantity").textContent=n;
+    range.style.setProperty("--fill",100*(n-1)/9+"%");
+    $$("#ticks button").forEach((b,i)=>b.classList.toggle("on",i+1===n));
+    tariffs.plans.forEach((p,i)=>{
+      const q=tariffs.quote(p.months,n);
+      const avg=q.total/q.months;
+      cards[i].setAttribute("aria-pressed",months===p.months);
+      cards[i].innerHTML='<span>'+p.title+'</span><strong>'+money(q.total)+'</strong><small>'+
+        (Number.isInteger(avg)?"":"≈ ")+money(Math.round(avg))+' / мес.</small><em>'+
+        (q.saving?"Экономия "+money(q.saving):"Базовый")+'</em>';
+    });
+    const q=tariffs.quote(months,n);
+    const rows=line("Тариф · "+q.title,money(q.price))+line(n===1?"Доп. устройства":(n-1)+" × 50 ₽ × "+months+" мес.",money(q.extra));
+    $("#summary").innerHTML=rows+line("Итого",money(q.total));
+    $("#receipt").innerHTML=line("Подписка","SHARK VPN")+line("Устройств",n)+rows+line("К оплате",money(q.total));
+    $("#checkout").textContent="Оплатить "+money(q.total);
+  }
+  range.oninput=render;
+  $("#checkout").onclick=()=>{ $("#unavailable").hidden=true; order.showModal(); };
+  $("#pay").onclick=()=>{ $("#unavailable").hidden=false; };
+  $("#return").onclick=()=>order.close();
+  render();
+  const initialPage = renew || params.get("page")==="subscription" ? "subscription" : location.hash.slice(1);
+  if (pages.includes(initialPage)) setPage(initialPage,false);
   setUser();
   initTelegram();
 })();
