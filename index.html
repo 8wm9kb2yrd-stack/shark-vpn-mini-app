@@ -43,8 +43,19 @@
         .app-shell { height: calc(100vh - 24px); height: calc(100dvh - 24px); }
       }
     </style>
+<style>
+:root{--surface:#102b35;--soft:#a4bec6;--ink:#071820;--sea:#77f2d1;--edge:#284652}
+.app-shell{isolation:isolate}.app-scroll{position:relative;z-index:1}.bottom-nav{z-index:3}.app-shell:before,.app-shell:after{content:'';position:absolute;pointer-events:none;z-index:0;left:-65%;width:230%;aspect-ratio:1;border-radius:43%;top:68%;background:#20bcac0a;border:1px solid #5ae6dd19;animation:tide 36s linear infinite}.app-shell:after{top:72%;border-radius:39%;animation:tide 25s linear infinite reverse}
+@keyframes tide{to{transform:rotate(360deg)}}@keyframes swim{0%{transform:translate(-80px,9px) rotate(9deg);opacity:0}55%{transform:translateY(-8px) rotate(-8deg);opacity:1}100%{transform:translate(65px,3px);opacity:0}}@keyframes vanish{70%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes arrive{from{transform:translateY(8px);opacity:.2}to{transform:none;opacity:1}}
+#splash{position:fixed;inset:0;z-index:90;pointer-events:none;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 47%,#10424c,#071820 63%);color:#77f2d1;animation:vanish 1.15s forwards}#splash svg{width:84px;margin:auto;animation:swim 1s both}#splash b{letter-spacing:4px;color:#efffff;font-size:17px}#splash i{height:6px;border-radius:50%;border-top:2px solid #61ead2;margin-bottom:16px}
+.page.active{animation:arrive .23s ease-out}.nav-item span{font-size:11px}.setting-row strong,.help-option strong,.home-subscription-card .primary-action{font-size:13px}.setting-row small,.profile-card p,.home-subscription-card>p{font-size:12px}.profile-card h2{font-size:16px}.app-shell button{touch-action:manipulation}.app-shell button:focus-visible,#sheet button:focus-visible{outline:2px solid #50bfff;outline-offset:2px}
+#sheet{width:min(380px,94vw);max-height:88dvh;border:1px solid var(--edge);border-radius:22px;padding:20px;background:var(--bg);color:var(--text);overscroll-behavior:contain}#sheet[open],.done-icon{animation:arrive .25s ease-out}#sheet::backdrop{background:#010a12c9;backdrop-filter:blur(5px)}.fx{font:14px/1.45 system-ui;color:var(--text)}.fx h2{font-size:21px;margin:0}.fx h3{margin:8px 0;font-size:16px}.fx p,.fx small{color:var(--soft);overflow-wrap:anywhere;margin:8px 0}.fx small{font-size:12px}.fx-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.fx-box{background:var(--surface);border:1px solid var(--edge);padding:14px;border-radius:16px;margin:12px 0}.fx button,.fx input,.fx select,.fx textarea{font:inherit;background:var(--surface);color:inherit;border:1px solid var(--edge);border-radius:12px;padding:11px;max-width:100%;cursor:pointer}.fx input:not([type=checkbox]),.fx select,.fx textarea{display:block;width:100%;margin:7px 0 11px;background:var(--bg);cursor:auto}.fx input[type=checkbox]{accent-color:#18bca3;width:19px;height:19px}.fx .cta{font-weight:700;color:#052c29;background:linear-gradient(110deg,#83f7d8,#39d1b2);border:none;width:100%;margin:6px 0;padding:14px}.fx .wide{width:100%;margin-top:7px}.fx .pill{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--sea);background:var(--surface);border-radius:20px;padding:5px 9px}.fx .hot{color:var(--sea)}.fx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.fx-grid button{display:grid;gap:5px;text-align:left;font-weight:600}.fx-grid button i{font-style:normal;color:var(--sea);font-size:20px}.fx progress{accent-color:#27b89b;width:100%;height:8px}.fx .count{font-size:25px;letter-spacing:-.7px;font-weight:750}.fx ol{padding-left:22px}.fx li{margin:10px 0}.fx details{margin:10px 0;padding:12px;border:1px solid var(--edge);border-radius:13px}.fx summary{cursor:pointer}.fx output{display:block;color:var(--sea);margin-top:6px}.fx .qr{display:block;width:158px;max-width:100%;margin:14px auto}.done-icon{display:grid;place-items:center;width:66px;height:66px;color:var(--sea);border-radius:50%;background:var(--surface);font-size:36px;margin:15px auto}.fx .toggle{border-bottom:1px solid var(--edge);padding:12px 0}.fx button:disabled{opacity:.55}.fx input::placeholder,.fx textarea::placeholder{color:var(--soft)}#offers button:nth-child(2) em:before{content:'Популярный · '}#offers button:last-child em:before{content:'Лучшая цена · '}#offers em{font-size:10px;line-height:1.35}#offers button{min-width:0}#order{max-height:90dvh;overflow:auto}#order .fx{font-size:13px}#order .fx input{margin-bottom:5px}#order .fx-row{flex-wrap:nowrap}#order .fx-row button{flex:none}.fx .code{font:600 14px monospace;overflow-wrap:anywhere}.fx-banner{background:#5b3e20;color:#fff4d6;border-radius:12px;padding:12px;margin:6px 0 14px;font-size:13px}
+html.day{color-scheme:light;--bg:#f4fafb;--panel:#fff;--panel-2:#e8f4f5;--text:#102e3a;--muted:#486875;--soft:#486875;--sea:#007866;--mint:#007865;--edge:#c9e2e7;--line:#c9e2e7;--surface:#e6f4f5}html.day body,html.day .app-shell,html.day .bottom-nav{background:#f4fafb}.day :is(.settings-list,.setting-row,.profile-card,.home-subscription-card,.home-subscription-details>div,.account-status-card,.support-banner,.help-options,.ticket-empty,.ticket-tabs,.help-option,.controls,#order,#offers button,.home-service-mode){background:#fff;color:#102e3a;border-color:#c9e2e7}.day :is(.brand-wordmark,.home-logo strong,.ticket-tab,.new-ticket-button,.setting-icon,.nav-item,.help-option>b,.ticket-empty strong,.ticket-tab.active,.profile-footnote){color:#245566}.day .nav-item.active,.day #offers [aria-pressed=true] strong,.day #summary .line:last-child b,.day #receipt .line:last-child b{color:#006d71}.day #offers [aria-pressed=true]{background:#dcf4ff;border-color:#068fc8}.day :is(.muted,.setting-row small,.profile-card p,.help-option small,.home-subscription-card p,.setup-link,.support-text small,.account-status-copy small,.hint,#offers small,.controls small,#summary .line,#receipt .line,#ticks){color:#456573}.day #ticks .on{color:#005d91}.day .new-ticket-button{color:white}.day .fx .cta{color:#052c29}.day .home-logo-mark{color:#088a78}.day .ticket-tabs .active{background:#cbede8}.day #summary .line:last-child,.day #receipt .line:last-child{color:#102e3a}
+@media(prefers-reduced-motion:reduce){#splash{display:none}.app-shell:before,.app-shell:after,.page.active,.done-icon,#sheet[open]{animation:none}}
+</style>
   </head>
-  <body>
+<body>
+    <div id="splash" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><path d="M5.2 24.6c5.1-1 7.5-4.9 9.5-12.1l6.3 7 11-2.3-3.1 7.3 8 4.1-12.5 1.8-7 5.2-2.2-7.5-10-3.5Z" fill="currentColor"/><path d="m14.4 12.5 2.2-6 4.4 9.2M28.5 19.2l4.7-5.3-1.2 8.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><i></i><b>SHARK VPN</b></div>
     <div class="app-shell">
       <div class="app-scroll">
       <header class="topbar">
@@ -157,7 +168,7 @@
             <div class="settings-list">
               <button class="setting-row" data-action="login"><span class="setting-icon">♙</span><span><strong>Вход в систему</strong></span><span class="setting-chevron">›</span></button>
               <button class="setting-row" data-action="notifications"><span class="setting-icon">♧</span><span><strong>Уведомления</strong></span><span class="setting-chevron">›</span></button>
-              <button class="setting-row" data-page="subscription"><span class="setting-icon">▤</span><span><strong>Платежи</strong></span><span class="setting-chevron">›</span></button>
+              <button class="setting-row" data-action="payments"><span class="setting-icon">▤</span><span><strong>Платежи</strong></span><span class="setting-chevron">›</span></button>
               <button class="setting-row" data-action="theme"><span class="setting-icon">◉</span><span><strong>Тема</strong><small>Как в системе</small></span><span class="setting-chevron">›</span></button>
               <button class="setting-row" data-action="add-home"><span class="setting-icon">＋</span><span><strong>Добавить на рабочий стол</strong></span><span class="setting-chevron">›</span></button>
             </div>
@@ -191,6 +202,146 @@
         pageObserver.observe(page, { attributes: true, attributeFilter: ['class'] });
       });
     </script>
+<script>
+const sharkPlayground=(()=>{
+ 'use strict';
+ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+ const tg=window.Telegram?.WebApp,day=86400000;
+ const money=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+ const date=n=>new Date(n).toLocaleDateString('ru-RU');
+ const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const storeKey='shark-playground-2-'+(myId||'guest');
+ const s={theme:'auto',trial:false,end:0,start:0,limit:1,devices:[],payments:[],gifts:[],alerts:[true,true,true,true,false],tickets:[],rewarded:false,ref:'',prices:[170,460,870,1600,50],promos:[['SHARK20',20,100]],trialDays:3,bonus:7,maintenance:false,welcome:'Добро пожаловать в SharkVPN!',...read()};
+ function read(){try{return JSON.parse(localStorage.getItem(storeKey))||{}}catch{return {}}}
+ function save(){try{localStorage.setItem(storeKey,JSON.stringify(s))}catch{notice('Изменения сохранятся только до закрытия страницы')}}
+ function notice(t){const e=$('#toast');e.textContent=t;e.classList.add('visible');setTimeout(()=>e.classList.remove('visible'),2700)}
+ const btn=(key,text,cl='wide')=>'<button type="button" class="'+cl+'" data-fx="'+key+'">'+text+'</button>';
+ const tile=(key,icon,text)=>btn(key,'<i>'+icon+'</i>'+text,'');
+ const box=h=>'<div class="fx-box">'+h+'</div>';
+ const sheet=document.createElement('dialog');sheet.id='sheet';sheet.className='fx';sheet.setAttribute('aria-labelledby','sheetTitle');document.body.append(sheet);
+ function show(title,h){sheet.innerHTML='<div class="fx-row"><h2 id="sheetTitle">'+title+'</h2>'+btn('close','Закрыть','')+'</div>'+h+'<output id="feedback" role="status"></output>';if(!sheet.open)sheet.showModal();sheet.scrollTop=0}
+ const report=t=>$('#feedback').textContent=t;
+ const times=['1 месяц','3 месяца','6 месяцев','1 год'],months=[1,3,6,12];
+ const sys=matchMedia('(prefers-color-scheme: light)');
+ function theme(){const light=s.theme==='light'||s.theme==='auto'&&sys.matches;document.documentElement.classList.toggle('day',light);$('[data-action="theme"] small').textContent=({light:'Светлая',dark:'Тёмная',auto:'Как в системе'})[s.theme];document.querySelector('meta[name=theme-color]').content=light?'#f4fafb':'#071820'}
+ sys.addEventListener?.('change',theme);theme();
+ const home=$('.home-subscription-card');home.classList.add('fx');
+ $('.setup-banner').outerHTML='<div id="greet" class="fx"></div>';
+ $('.support-banner').insertAdjacentHTML('beforebegin','<div class="fx fx-grid">'+tile('devices','▣','Мои устройства')+tile('setup','⌁','Ключ и QR-код')+tile('friends','↗','Пригласить друга')+tile('buy-friend','◇','Подарить VPN')+'</div>');
+ $('.profile-card').insertAdjacentHTML('afterend','<div class="fx fx-grid">'+tile('devices','▣','Устройства')+tile('friends','↗','Пригласить друга')+tile('payments','₽','История платежей')+tile('setup','⌁','Настроить VPN')+'</div>');
+ const maintenance=document.createElement('div');maintenance.className='fx-banner';maintenance.hidden=true;$('#main-content').prepend(maintenance);
+ const active=()=>s.end>Date.now();
+ function addDays(n){const now=Date.now();if(!active())s.start=now;s.end=Math.max(now,s.end)+n*day}
+ function countdown(){if(!$('#remaining'))return;let secs=Math.max(0,Math.ceil((s.end-Date.now())/1000));if(!secs){homeRender();return}$('#remaining').textContent=Math.floor(secs/86400)+' дн. '+[Math.floor(secs/3600)%24,Math.floor(secs/60)%60,secs%60].map(x=>String(x).padStart(2,'0')).join(':')}
+ function homeRender(){
+   maintenance.hidden=!s.maintenance;maintenance.textContent='Демо · Технические работы. Активация и подключение временно приостановлены.';
+   $('#greet').innerHTML='<p>'+esc(s.welcome)+'</p>';
+   home.innerHTML='<div class="fx-row"><span class="pill">ДЕМО · SHARK VPN</span><small>'+(active()?'Активна':s.end?'Истекла':'Нет подписки')+'</small></div>'+(active()?'<div id="remaining" class="count"></div><progress max="100" value="'+Math.round(100*(s.end-Date.now())/Math.max(1,s.end-s.start))+'"></progress><p>До '+date(s.end)+' · Устройств '+s.devices.length+' из '+s.limit+'</p>'+btn('setup','Подключить VPN','cta'):'<h2>Подписка SharkVPN</h2><p>От '+money(s.prices[0])+' в месяц. Все действия здесь тестовые.</p>'+(!s.trial&&!s.payments.some(p=>!p.gift)&&s.trialDays?btn('trial','Попробовать бесплатно · '+s.trialDays+' дн.','cta'):''))+'<button class="wide" data-page="subscription">'+(active()?'Продлить подписку':'Выбрать тариф')+' ›</button><small>Без списаний и реального VPN-доступа</small>';
+   countdown();
+ }
+ setInterval(countdown,1000);
+ const qrBits='111111100010101111111100000100000101000001101110101010001011101101110100000101011101101110100100101011101100000100111001000001111111101010101111111000000001010000000000111011111010111000100011110000110100101110110100110010111110111100100000111000100001000110101000101110101000000001110101101000111111101100111111111100000101111000000011101110101100101101110101110100110101111010101110101100110010001100000101100010010010111111101001000000111';
+ function qr(){let path='';for(let i=0;i<441;i++)if(qrBits[i]==='1')path+='M'+(4+i%21)+' '+(4+Math.floor(i/21))+'h1v1h-1z';return '<svg class="qr" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR-код тестового ключа"><rect width="29" height="29" fill="white"/><path fill="black" d="'+path+'"/></svg>'}
+ const platforms=['iPhone / iPad','Android','Windows','macOS','Android TV'];
+ const guides=['Откройте App Store и установите совместимый VPN-клиент.','Установите совместимый клиент из Google Play.','Установите клиент с официального сайта разработчика для Windows.','Установите клиент для macOS из App Store или с сайта разработчика.','На телевизоре откройте Google Play и установите клиент для Android TV.'];
+ let platform=0;
+ function guide(){show('Настройка VPN','<p>Демонстрация. QR-код содержит только текст SHARK-DEMO-001. Он не подключает к VPN.</p><select aria-label="Платформа" id="platform">'+platforms.map((p,i)=>'<option value="'+i+'" '+(i===platform?'selected':'')+'>'+p+'</option>').join('')+'</select><ol><li>'+guides[platform]+'</li><li>В клиенте выберите добавление профиля из буфера обмена или по QR-коду.</li><li>После получения настоящего ключа импортируйте его, включите профиль и подтвердите подключение.</li></ol>'+box(qr()+'<div class="code">SHARK-DEMO-001</div>'+btn('copyKey','Скопировать тестовый ключ'))+btn('addDevice','Автонастройка · демо','cta')+btn('devices','Мои устройства'))}
+ function deviceList(){show('Мои устройства','<p>Демо · '+s.devices.length+' из '+s.limit+' устройств. '+(active()?'':'Сначала активируйте тестовую подписку.')+'</p>'+s.devices.map((n,i)=>box('<div class="fx-row"><b>'+esc(n)+'</b><small>'+(active()?'Подключено':'Отключено')+'</small></div>'+btn('drop-'+i,'Отключить'))).join('')+btn('setup','Добавить устройство','cta'))}
+ const refId=()=>{if(!s.ref){s.ref=Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,'0')).join('');save()}return 'https://t.me/SharkVPN_OfficialBot?startapp=ref_'+s.ref};
+ function friends(){show('Пригласить друга','<p>Демо · '+(s.bonus?'После первой оплаты друга вы получите '+s.bonus+' дн.':'Приглашения временно отключены.')+'</p>'+box('<div class="code">'+esc(refId())+'</div>'+btn('copyRef','Скопировать ссылку'))+box('Оплативших друзей · '+Number(s.rewarded)+'<br>Начислено дней · '+(s.earned||0))+'<small>Ссылка открывает бота. Реального учёта приглашений пока нет.</small>'+(!s.rewarded&&s.bonus?btn('reward','Смоделировать первую оплату друга','cta'):''))}
+ function historyList(gifts){const list=gifts?s.gifts:s.payments;show(gifts?'Мои подарки':'История платежей','<p>Только тестовые операции на этом устройстве.</p>'+(list.length?list.map(p=>box('<div class="fx-row"><b>'+esc(p.term)+'</b><b>'+money(p.total)+'</b></div><p>'+date(p.at)+' · Устройств '+Number(p.n)+(p.gift?' · Подарок '+esc(p.gift):'')+'</p>')).join(''):'<p>Записей пока нет.</p>')+(gifts?btn('buy-friend','Подарить VPN','cta'):''))}
+ const alerts=['За два дня до окончания','В день окончания','После оплаты','Новое устройство','Новости и техработы'];
+ function notificationList(){show('Уведомления','<p>Настройки сохраняются на этом устройстве. Реальные сообщения пока не отправляются.</p>'+alerts.map((a,i)=>'<label class="fx-row toggle">'+a+'<input type="checkbox" data-alert="'+i+'" '+(s.alerts[i]?'checked':'')+'></label>').join('')+btn('close','Готово','cta'))}
+ const order=$('#order'), range=$('#devices');
+ let gift='',discountCode='',selected=Math.max(0,all('#offers button').findIndex(b=>b.getAttribute('aria-pressed')==='true'));
+ $('#receipt').insertAdjacentHTML('beforebegin','<div class="fx"><div class="fx-row"><input id="coupon" aria-label="Промокод" placeholder="Промокод" maxlength="24">'+btn('apply','Применить','')+'</div><small id="promoNote"></small></div>');
+ $('#checkout').insertAdjacentHTML('beforebegin','<div class="fx" id="giftInfo"></div>');
+ $('#checkout').insertAdjacentHTML('afterend','<div class="fx"><p>Демонстрация оплаты. Деньги не списываются.</p></div>');
+ $('#pay').textContent='Оплатить · демо';$('#unavailable').hidden=true;
+ const row=(k,v)=>'<div class="line"><span>'+k+'</span><b>'+v+'</b></div>';
+ function quote(i=selected){const n=Number(range.value),extra=(n-1)*s.prices[4]*months[i],raw=s.prices[i]+extra;const promo=s.promos.find(p=>p[0]===discountCode&&p[2]>0);const pct=Math.max(promo?.[1]||0,gift?0:s.personal||0);const cut=Math.round(raw*pct/100);return {n,extra,raw,pct,cut,total:raw-cut,used:promo&&promo[1]===pct?promo:null}}
+ function prices(){
+   all('#offers button').forEach((b,i)=>{const a=quote(i),avg=a.raw/months[i],saving=s.prices[0]*months[i]-s.prices[i];b.querySelector('strong').textContent=money(a.raw);b.querySelector('small').textContent=(Number.isInteger(avg)?'':'≈ ')+money(avg)+' / мес.';b.querySelector('em').textContent=saving>0?'Выгода '+money(saving):i?'За весь срок':'Базовый'});
+   const q=quote(),term=times[selected];
+   const lines=row('Тариф · '+term,money(s.prices[selected]))+row(q.n>1?(q.n-1)+' × '+s.prices[4]+' ₽ × '+months[selected]+' мес.':'Доп. устройства',money(q.extra))+(q.pct?row('Скидка '+q.pct+'%','−'+money(q.cut)):'');
+   $('#summary').innerHTML=lines+row('Итого',money(q.total));$('#checkout').textContent='Оплатить '+money(q.total);
+   $('#receipt').innerHTML=(gift?row('Получатель',esc(gift)):'')+row('Устройств',q.n)+lines+row('К оплате',money(q.total));
+   $('#giftInfo').innerHTML=gift?'<p>Подарок для '+esc(gift)+'</p>'+btn('cancelGift','Отменить подарок'):'';
+   $('.controls small').innerHTML='Первое устройство входит в тариф.<br>Каждое дополнительное — '+s.prices[4]+' ₽ в месяц.';
+   $('#promoNote').textContent=discountCode&&!q.used?'Промокод недоступен или действует большая скидка':q.pct?'Применена скидка '+q.pct+'%':'Попробуйте SHARK20. Скидки не суммируются.';
+ }
+ function purchase(){
+   if(s.maintenance){order.close();show('Технические работы','<p>Попробуйте позже.</p>');return}
+   const q=quote(),at=Date.now();
+   if(!gift&&q.n<s.devices.length){order.close();show('Лимит устройств','<p>Выберите больше устройств или отключите лишние.</p>'+btn('devices','Мои устройства'));return}
+   const rec={term:times[selected],total:q.total,n:q.n,at,gift};
+   if(gift)s.gifts.unshift(rec);else{
+     if(!active())s.start=at;
+     const d=new Date(Math.max(at,s.end)),original=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+months[selected]);d.setDate(Math.min(original,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));s.end=d.getTime();s.limit=q.n;
+   }
+   if(q.used)q.used[2]--;s.payments.unshift(rec);discountCode='';gift='';$('#coupon').value='';save();homeRender();prices();order.close();
+   show('Демо-оплата успешна','<div class="done-icon">✓</div><div style="text-align:center"><h2>'+money(rec.total)+'</h2><p>'+rec.term+' · Устройств '+q.n+'</p><p>'+(rec.gift?'Тестовый подарок для '+esc(rec.gift)+' записан. Сообщение не отправлено.':'Демо-подписка до '+date(s.end))+'</p><small>Деньги не списаны. Реальный доступ не активирован.</small></div>'+btn('home','На главную','cta'));
+ }
+ function plans(){sheet.close();$('.home-subscription-card [data-page]').click();range.value=Math.max(1,s.limit);range.dispatchEvent(new Event('input',{bubbles:true}));prices()}
+ function themePage(){show('Оформление',['auto','dark','light'].map((m,i)=>btn('theme-'+m,(s.theme===m?'✓ ':'')+['Как в системе','Тёмная','Светлая'][i])).join('')+'<p>Сброс удалит тестовые записи на этом устройстве. Ваш PIN сохранится.</p>'+btn('resetDemo','Сбросить демоданные'))}
+ function tickets(){show('Поддержка','<p>Локальные черновики. Переписка не отправляется.</p><textarea maxlength="600" placeholder="Опишите проблему" id="ticketText"></textarea>'+btn('ticketSave','Сохранить черновик','cta')+s.tickets.map(t=>box(esc(t))).join(''))}
+ async function act(k){
+   if(k==='close')return sheet.close();
+   if(k==='home'||k==='account'){sheet.close();$('.nav-item[data-page="'+(k==='home'?'home':'profile')+'"]').click();return}
+   if(k==='trial'||k==='addDevice'||k==='reward'){
+     if(s.maintenance)return show('Технические работы','<p>Доступ временно ограничен в демо.</p>');
+     if(k==='trial'){
+       if(s.trial||active()||!s.trialDays||s.payments.some(p=>!p.gift))return;
+       s.trial=true;addDays(s.trialDays);save();homeRender();return show('Пробный период','<p>Тестовая подписка до '+date(s.end)+'. Повторная активация в этом браузере недоступна.</p>'+btn('setup','Настроить VPN','cta'))
+     }
+     if(k==='reward'){if(!s.rewarded&&s.bonus){s.rewarded=true;s.earned=s.bonus;addDays(s.bonus);save();homeRender()}return friends()}
+     if(!active())return report('Сначала активируйте демо-подписку.');
+     if(s.devices.length>=s.limit)return report('Лимит исчерпан. Отключите устройство или измените тариф.');
+     s.devices.push(platforms[platform]);save();deviceList();homeRender();return report('Профиль добавлен только в демо.')
+   }
+   if(k==='devices')return deviceList();
+   if(k.startsWith('drop-')){s.devices.splice(Number(k.slice(5)),1);save();homeRender();return deviceList()}
+   if(k==='setup'||k==='install-guide')return guide();
+   if(k==='friends')return friends();
+   if(k==='copyRef'||k==='copyKey'){try{await navigator.clipboard.writeText(k==='copyRef'?refId():'SHARK-DEMO-001');report('Скопировано')}catch{report('Выделите текст и скопируйте вручную.')}return}
+   if(k==='payments'||k==='gifts')return historyList(k==='gifts');
+   if(k==='notifications')return notificationList();
+   if(k==='theme')return themePage();
+   if(k==='resetDemo'){if(confirm('Сбросить все локальные демоданные этого профиля?')){localStorage.removeItem(storeKey);location.reload()}return}
+   if(k.startsWith('theme-')){s.theme=k.slice(6);save();theme();return themePage()}
+   if(k==='buy-friend')return show('Подарить VPN','<p>Пример подарка. Не вводите личные данные. Ничего не отправляется.</p><label>Имя получателя<input id="recipient" maxlength="32" value="Друг"></label>'+btn('giftPlans','Выбрать тариф','cta'));
+   if(k==='giftPlans'){gift=$('#recipient').value.trim();if(!gift)return report('Укажите имя');return plans()}
+   if(k==='cancelGift'){gift='';return prices()}
+   if(k==='apply'||k==='promoPlans'){
+     const v=$(k==='apply'?'#coupon':'#profileCode').value.trim().toUpperCase();
+     if(k==='promoPlans'&&(!v||!s.promos.some(p=>p[0]===v&&p[2]>0)))return report('Промокод не найден или исчерпан');
+     discountCode=v;$('#coupon').value=v;if(k==='promoPlans')plans();prices();return;
+   }
+   if(k==='promo')return show('Промокод','<p>Для проверки введите SHARK20.</p><input id="profileCode" placeholder="Промокод" maxlength="24">'+btn('promoPlans','Применить и выбрать тариф','cta'));
+   if(k==='new-ticket')return tickets();
+   if(k==='ticketSave'){const v=$('#ticketText').value.trim();if(v){s.tickets.unshift(v);s.tickets=s.tickets.slice(0,10);save();tickets()}return}
+   if(k==='faq')return show('Частые вопросы','<details open><summary>Как добавить устройство?</summary><p>Откройте «Мои устройства», выберите платформу и запустите демонастройку.</p></details><details><summary>Сколько стоят устройства?</summary><p>Первое включено. За каждое следующее — '+s.prices[4]+' ₽ в месяц.</p></details><details><summary>Будут списаны деньги?</summary><p>Нет, все операции демонстрационные.</p></details>');
+   if(k==='server-status')return show('Состояние сервиса','<p>'+(s.maintenance?'Демо · Технические работы':'Демонстрация доступна. Мониторинг серверов не подключён.')+'</p>');
+   if(k==='news')return show('Новости','<p>'+esc(s.welcome)+'</p><p>Теперь доступны подарки, промокоды и новый экран устройств в деморежиме.</p>');
+ }
+ document.addEventListener('change',e=>{
+   if(e.target.id==='platform'){platform=Number(e.target.value);guide()}
+   if(e.target.dataset.alert!==undefined){s.alerts[Number(e.target.dataset.alert)]=e.target.checked;save();report('Настройки сохранены')}
+ });
+ document.addEventListener('click',e=>{
+   const b=e.target.closest('button');if(!b)return;
+   const key=b.dataset.fx||b.dataset.action;
+   if(b.id==='pay'){e.stopImmediatePropagation();purchase();return}
+   if(key&&!['privacy','terms','login','add-home'].includes(key)){e.stopImmediatePropagation();act(key);return}
+   if(b.closest('#offers'))selected=all('#offers button').indexOf(b);
+   if(b.closest('#offers,#ticks')||b.id==='checkout')setTimeout(prices,0);
+ },true);
+ range.addEventListener('input',prices);
+ window.addEventListener('shark-refresh',()=>{save();prices();homeRender()});
+ homeRender();prices();
+ return s;
+})();
+</script>
     <script>
     // Local simulator only. Never connect this client-side check to privileged operations.
     (() => {
@@ -275,9 +426,11 @@
           }catch{msg.textContent='Проверьте доступ к локальному хранилищу.'}finally{busy=false}
         };
         const names=['Обзор','Клиенты','Финансы','Ещё'];
-        const users=[['Александр',23,3],['Мария',2,1],['Дмитрий',0,2],['Екатерина',89,4],['Андрей',12,2]].map(([name,days,count],i)=>({name,days,count,id:100001+i,blocked:i===4}));
-        const logs=['Открыта демонстрационная панель'];
-        let page=0,prices=[170,460,870,1600,50],promos=[['SHARK20',20,100]],draft='',answer='',period=1;
+        const sim=sharkPlayground;
+        const rights={Поддержка:"Просмотр обращений и черновики",Менеджер:"Клиенты, продления и скидки",Аналитик:"Статистика и финансы без редактирования"};
+        const users=sim.users||[['Александр',23,3],['Мария',2,1],['Дмитрий',0,2],['Екатерина',89,4],['Андрей',12,2]].map(([name,days,count],i)=>({name,days,count,id:100001+i,blocked:i===4,nick:["alex_demo","maria_demo","dmitry_demo","katya_demo","andrey_demo"][i]}));
+        const logs=sim.logs||['Открыта демонстрационная панель'];
+        let page=0,prices=sim.prices,promos=sim.promos,draft=sim.draft||'',answer=sim.answer||'',period=1;
         const periods=['Сегодня','Месяц','Год'];
         const amounts=[6480,148720,1264800];
         const cards=rows=>'<div class="grid">'+rows.map(([k,v])=>'<article><small>'+k+'</small><strong>'+v+'</strong></article>').join('')+'</div>';
@@ -288,9 +441,9 @@
           let h='<h2>'+['Панель управления','Клиенты','Финансы','Управление'][page]+'</h2>';
           if(page===0){
             h+=cards([['Тестовые клиенты',users.length],['Активные',users.filter(u=>!u.blocked&&u.days>0).length],['За сегодня',rub(amounts[0])],['За месяц',rub(amounts[1])]]);
-            h+='<p>Вымышленные данные. Изменения сбросятся при выходе. PIN останется на устройстве.</p><article><h3>Серверы</h3>'+[['Германия',54],['Нидерланды',41],['Финляндия',31]].map(([s,n])=>'<p class="row">'+s+'<b>'+n+'%</b></p><progress value="'+n+'" max="100"></progress>').join('')+'</article><button class="primary" data-tab="3">Тарифы и промокоды</button>';
+            h+='<p>Вымышленные данные. Изменения видны только на этом устройстве.</p><article><h3>Серверы</h3>'+[['Германия',54],['Нидерланды',41],['Финляндия',31]].map(([s,n])=>'<p class="row">'+s+'<b>'+n+'%</b></p><progress value="'+n+'" max="100"></progress>').join('')+'</article><button class="primary" data-tab="3">Тарифы и промокоды</button>';
           }
-          if(page===1)h+='<input id="search" placeholder="Поиск по имени или ID">'+users.map((u,i)=>'<article data-user="'+i+'"><h3>'+u.name+' · '+u.id+'</h3><p>'+(u.blocked?'Заблокирован':u.days?'Осталось дней — '+u.days:'Подписка истекла')+'</p><div class="actions">'+[1,7,30,365].map(d=>'<button data-days="'+d+'">+'+d+' дн.</button>').join('')+'</div><p>Устройств</p><div class="row"><button data-step="-1">−</button><b>'+u.count+'</b><button data-step="1">+</button><button data-action="block">'+(u.blocked?'Разблокировать':'Блокировать')+'</button></div></article>').join('');
+          if(page===1)h+='<input id="search" placeholder="Имя, @ник или ID">'+users.map((u,i)=>'<article data-user="'+i+'"><h3>'+esc(u.name)+' · '+u.id+'<br>@'+esc(u.nick)+'</h3><p>'+(u.blocked?'Заблокирован':u.days?'Осталось дней — '+u.days:'Подписка истекла')+'</p><div class="actions">'+[1,7,30,365].map(d=>'<button data-days="'+d+'">+'+d+' дн.</button>').join('')+'</div><label>Добавить дней<input class="grant" type="number" value="0"></label><label>Персональная скидка, %<input class="discount" type="number" value="'+(u.discount||0)+'"></label><button data-action="grant">Применить</button><p>Устройств</p><div class="row"><button data-step="-1">−</button><b>'+u.count+'</b><button data-step="1">+</button><button data-action="block">'+(u.blocked?'Разблокировать':'Блокировать')+'</button></div></article>').join('');
           if(page===2){
             const series=[[13,26,18,43,61,72,85],[30,45,38,64,72,54,91],[18,26,48,38,61,78,96]][period];
             const ticks=[['00','04','08','12','16','20','24'],['1','5','10','15','20','25','30'],['Янв','Мар','Май','Июл','Сен','Ноя','Дек']][period];
@@ -301,6 +454,15 @@
             h+='<article><h3>Промокоды</h3><input id="code" maxlength="24" placeholder="SHARK30"><label>Скидка, %<input type="number" id="percent" value="30"></label><label>Число активаций<input type="number" id="limit" value="100"></label><button data-action="promo">Создать</button>'+promos.map(([code,p,l],i)=>'<p class="row"><span>'+esc(code)+' · −'+p+'% · 0/'+l+'</span><button data-remove="'+i+'">Удалить</button></p>').join('')+'</article>';
             h+='<article><h3>Рассылка</h3><textarea maxlength="1000" id="draft" placeholder="Тестовое сообщение">'+esc(draft)+'</textarea><button data-action="draft">Предпросмотр</button><p style="white-space:pre-wrap">'+esc(draft)+'</p></article><article><h3>Обращения</h3><p>Мария · Как подключить второе устройство?</p><textarea id="answer" placeholder="Тестовый ответ">'+esc(answer)+'</textarea><button data-action="answer">Сохранить черновик</button></article><article><h3>Журнал действий</h3>'+logs.map(l=>'<p>'+esc(l)+'</p>').join('')+'</article>';
           }
+          if(page===0){
+            h+='<article><h3>Регистрации и продления</h3><small>За 7 дней · примеры</small>'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((day,i)=>'<p class="row"><b>'+day+'</b><span>'+[7,9,12,8,16,13,11][i]+' новых</span><span>'+[4,6,3,7,9,6,8][i]+' продлений</span></p>').join('')+'</article>';
+          }
+          if(page===1)h+='<article><h3>Чёрный список</h3>'+(users.filter(u=>u.blocked).map(u=>'<p class="row">@'+esc(u.nick)+'<button data-allow="'+u.id+'">Разблокировать</button></p>').join('')||'Список пуст')+'</article>';
+          if(page===3){
+            h+='<article><h3>Работа сервиса</h3><p>'+(sim.maintenance?'Демо · Технические работы':'Демо · Доступен')+'</p><button data-action="maintenance">'+(sim.maintenance?'Завершить техработы':'Включить техработы')+'</button><p>Только на этом устройстве. Вход владельца остаётся доступен.</p></article>';
+            h+='<article><h3>Настройки приложения</h3><label>Приветствие в демо<textarea id="greetText" maxlength="180">'+esc(sim.welcome)+'</textarea></label><label>Пробный срок, дней · 0 отключает<input type="number" id="trialDays" value="'+sim.trialDays+'"></label><label>Бонус за друга, дней · 0 отключает<input type="number" id="bonusDays" value="'+sim.bonus+'"></label><label>Личная скидка в демо, %<input type="number" id="selfRate" value="'+(sim.personal||0)+'"></label><button data-action="options">Сохранить</button></article>';
+            h+='<article><h3>Команда · симуляция</h3><small>Роли для тестовых профилей. Права на вход в админку не выдаются.</small><label>Тестовый сотрудник<select id="staff">'+users.map(u=>'<option value="'+u.id+'">@'+esc(u.nick)+'</option>').join('')+'</select></label><label>Роль<select id="role"><option>Поддержка</option><option>Менеджер</option><option>Аналитик</option></select></label><button data-action="role">Назначить роль</button>'+users.filter(u=>u.role).map(u=>'<p>@'+esc(u.nick)+' · '+esc(u.role)+'<br>'+esc(rights[u.role])+'</p><button data-revoke="'+u.id+'">Снять роль</button>').join('')+'</article>';
+          }
           view.innerHTML=h;
           if($('#search'))$('#search').oninput=e=>root.querySelectorAll('[data-user]').forEach(x=>x.hidden=!x.querySelector('h3').textContent.toLowerCase().includes(e.target.value.toLowerCase()));
         }
@@ -308,7 +470,22 @@
           const b=e.target.closest('button');if(!unlocked||!b||b.id==='exit')return;
           const d=b.dataset,area=b.closest('[data-user]');$('#msg').textContent='';
           if(d.tab!==undefined){page=Number(d.tab);render();$('main').scrollTop=0;return}
+          if(d.action==='maintenance'){sim.maintenance=!sim.maintenance;log(sim.maintenance?'Техработы включены':'Работа возобновлена')}
+          if(d.action==='options'){
+            const days=$('#trialDays').valueAsNumber,bonus=$('#bonusDays').valueAsNumber,rate=$('#selfRate').valueAsNumber;
+            if(![days,bonus,rate].every(n=>Number.isInteger(n)&&n>=0)||days>365||bonus>365||rate>100||!$('#greetText').value.trim())return alert('Заполните приветствие. Сроки 0–365 дней, скидка 0–100%.');
+            Object.assign(sim,{trialDays:days,bonus,personal:rate,welcome:$('#greetText').value.trim()});log('Настройки обновлены')
+          }
+          if(d.action==='role'){const u=users.find(a=>a.id===Number($('#staff').value));u.role=$('#role').value;log(u.name+' · '+u.role)}
+          if(d.revoke){const u=users.find(a=>a.id===Number(d.revoke));delete u.role;log('Роль снята · '+u.name)}
+          if(d.allow){const u=users.find(a=>a.id===Number(d.allow));u.blocked=false;log('Разблокирован · '+u.name)}
           if(area){const u=users[Number(area.dataset.user)];
+            if(d.action==='grant'){
+              const delta=area.querySelector('.grant').valueAsNumber,rate=area.querySelector('.discount').valueAsNumber;
+              if(!Number.isInteger(delta)||delta<0||delta>3650||!Number.isInteger(rate)||rate<0||rate>100)return alert('Укажите 0–3650 дней и 0–100% скидки');
+              u.days+=delta;u.discount=rate;log(u.name+' · +'+delta+' дн. · скидка '+rate+'%');
+            }
+
             if(d.days){u.days+=Number(d.days);log(u.name+' · добавлено дней — '+d.days)}
             if(d.step){u.count=Math.min(10,Math.max(1,u.count+Number(d.step)));log(u.name+' · устройств — '+u.count)}
             if(d.action==='block'){u.blocked=!u.blocked;log(u.name+' · '+(u.blocked?'блокировка':'разблокировка'))}
@@ -327,6 +504,8 @@
           if(d.remove!==undefined){promos.splice(Number(d.remove),1);log('Тестовый код удалён')}
           if(d.action==='draft'){draft=$('#draft').value;log('Предпросмотр подготовлен')}
           if(d.action==='answer'){answer=$('#answer').value;log('Черновик сохранён')}
+          Object.assign(sim,{users,prices,promos,logs:logs.slice(0,100),draft,answer});
+          window.dispatchEvent(new Event('shark-refresh'));
           render();
         });
       }
